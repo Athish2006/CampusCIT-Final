@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusCIT | Department registry</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<style>
+.demo-main{max-width:1000px;margin:auto;padding:48px 24px;display:grid;gap:30px}
+.demo-section{border-top:1px solid var(--line-strong);padding-top:22px}
+.demo-form{display:flex;gap:12px;align-items:end;margin-top:18px;flex-wrap:wrap}
+.demo-form .field{flex:1;min-width:200px}
+.demo-header{padding:20px 5%;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.demo-feedback{padding:12px;border-left:3px solid var(--accent);background:var(--accent-wash)}
+</style>
+</head>
+<body>
+<header class="demo-header"><div class="wordmark"><span class="monogram">C<span>.</span></span> CampusCIT</div><a href="{{ url_for('index') }}">Back to portal</a></header>
+<main class="demo-main">
+<h1>Department registry</h1>
+{% if error %}
+<p class="error" role="alert">{{ error }} <a href="{{ url_for('database_demo') }}">Return to form</a></p>
+{% else %}
+{% if saved %}<p class="demo-feedback" role="status">Department added.</p>{% endif %}
+<section class="demo-section">
+<h2>Add a department</h2>
+<form class="demo-form" method="post" action="{{ url_for('database_demo') }}">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<label class="field" for="dept_name"><span>Department name</span><input id="dept_name" name="dept_name" required maxlength="200" placeholder="e.g. Civil Engineering"></label>
+<button class="primary" type="submit">Add department</button>
+</form>
+</section>
+<section class="demo-section">
+<h2>Department records ({{ departments|length }})</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Department ID</th><th scope="col">Department name</th></tr></thead>
+<tbody>{% for row in departments %}<tr><td>{{ row.dept_id }}</td><td>{{ row.dept_name }}</td></tr>{% else %}<tr><td colspan="2">No departments found.</td></tr>{% endfor %}</tbody>
+</table></div>
+</section>
+{% endif %}
+</main>
+</body>
+</html>
